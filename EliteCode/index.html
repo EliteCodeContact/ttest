@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>EliteCode | Soluções Digitais Premium</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+    body {
+      background: #0b0b0b;
+      color: #fff;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* FUNDO MATRIX */
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+
+    header {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px;
+    }
+
+    header img {
+      width: 120px;
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      color: gold;
+    }
+
+    header p {
+      max-width: 600px;
+      margin: 20px auto;
+      opacity: 0.85;
+    }
+
+    header a {
+      padding: 15px 40px;
+      background: gold;
+      color: #000;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 40px;
+      transition: 0.3s;
+    }
+
+    header a:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 25px gold;
+    }
+
+    section {
+      padding: 80px 10%;
+      backdrop-filter: blur(2px);
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      color: gold;
+      margin-bottom: 50px;
+    }
+
+    .sobre {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .sobre img {
+      width: 100%;
+      border-radius: 20px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: rgba(17,17,17,0.9);
+      padding: 30px;
+      border-radius: 20px;
+      border: 1px solid #222;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 30px rgba(255,215,0,0.3);
+    }
+
+    .card h3 {
+      color: gold;
+      margin-bottom: 15px;
+    }
+
+    .clientes {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .cliente {
+      background: rgba(17,17,17,0.9);
+      padding: 40px;
+      border-radius: 20px;
+      width: 260px;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .cliente img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .cliente:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 30px rgba(255,215,0,0.4);
+    }
+
+    footer {
+      background: #000;
+      padding: 40px;
+      text-align: center;
+      border-top: 1px solid #222;
+    }
+
+    footer p {
+      opacity: 0.7;
+      margin: 8px 0;
+    }
+
+    /* BOTÃO WHATSAPP */
+    .whatsapp {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: #25d366;
+      color: #fff;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      text-decoration: none;
+      box-shadow: 0 0 20px rgba(37,211,102,0.7);
+      transition: 0.3s;
+      z-index: 999;
+    }
+
+    .whatsapp:hover {
+      transform: scale(1.15);
+    }
+
+    @media(max-width: 900px) {
+      .sobre { grid-template-columns: 1fr; }
+      header h1 { font-size: 2.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+
+<header>
+  <div data-aos="fade-up">
+    <img src="https://i.postimg.cc/gkWMxzxX/11zon-cropped.png" alt="EliteCode">
+    <h1>EliteCode</h1>
+    <p>Soluções digitais premium em desenvolvimento de software, automações e tecnologia.</p>
+
+    <div style="display:flex; gap:20px; justify-content:center; margin-top:30px;">
+      <a href="#sobre">Sobre Nós</a>
+      <a href="#contato">Fale Conosco</a>
+    </div>
+  </div>
+</header>
+
+<section id="sobre">
+  <h2 data-aos="fade-up">Quem Somos</h2>
+  <div class="sobre">
+    <div data-aos="fade-right">
+      <p>
+        A <strong>EliteCode</strong> desenvolve soluções tecnológicas modernas,
+        focadas em criação de sites, inovação e crescimento empresarial.
+      </p>
+      <p style="margin-top:15px;">
+        Já realizamos projetos de sucesso para empresas como
+        <strong>Flexbag</strong> e <strong>Suplastic</strong> e muitas outras.
+      </p>
+    </div>
+    <img data-aos="fade-left" src="https://i.ibb.co/3YSCtM2C/codigos-html-para-paginas-web.webp" alt="">
+  </div>
+</section>
+
+<section>
+  <h2 data-aos="fade-up">Serviços</h2>
+  <div class="cards">
+    <div class="card" data-aos="zoom-in">
+      <h3>Desenvolvimento Web</h3>
+      <p>Sites modernos, rápidos e focados em conversão.</p>
+    </div>
+    <div class="card" data-aos="zoom-in" data-aos-delay="100">
+      <h3>Sistemas Personalizados</h3>
+      <p>Soluções sob medida para sua empresa.</p>
+    </div>
+    <div class="card" data-aos="zoom-in" data-aos-delay="200">
+      <h3>Automação</h3>
+      <p>Integrações inteligentes e processos automáticos.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 data-aos="fade-up">Clientes Atendidos</h2>
+  <div class="clientes">
+    <div class="cliente" data-aos="flip-left">
+      <img src="https://picsum.photos/300/200?business" alt="">
+      <h3>Flexbag</h3>
+      <p>Criaçao de website.</p>
+    </div>
+    <div class="cliente" data-aos="flip-right">
+      <img src="https://i.ibb.co/KBNWsSx/suplastic.webp" alt="">
+      <h3>Suplastic</h3>
+      <p>Projetos tecnológicos sob medida.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <h2 data-aos="fade-up">Contato</h2>
+  <div class="cards">
+    <div class="card" data-aos="fade-up">
+      <h3>Fale Conosco</h3>
+      <p>📧 elitecodecontato@gmail.com</p>
+      <p>📱 WhatsApp: (11) 93958-4315</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 EliteCode. Todos os direitos reservados.</p>
+  <p>WhatsApp: (11) 93958-4315</p>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/551193958-4315" target="_blank">💬</a>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 1000, once: true });
+
+  // MATRIX EFFECT
+  const canvas = document.getElementById('matrix');
+  const ctx = canvas.getContext('2d');
+
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const chars = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ$#@";
+  const fontSize = 16;
+  const columns = canvas.width / fontSize;
+  const drops = Array(Math.floor(columns)).fill(1);
+
+  function draw() {
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = 'rgba(255,215,0,0.7)';
+    ctx.font = fontSize + 'px monospace';
+
+    drops.forEach((y, i) => {
+      const text = chars[Math.floor(Math.random() * chars.length)];
+      ctx.fillText(text, i * fontSize, y * fontSize);
+
+      if (y * fontSize > canvas.height && Math.random() > 0.975)
+        drops[i] = 0;
+
+      drops[i]++;
+    });
+  }
+
+  setInterval(draw, 35);
+
+  window.onresize = () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  };
+</script>
+
+</body>
+</html>
